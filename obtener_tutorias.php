@@ -1,19 +1,19 @@
 <?php
 header('Content-Type: application/json; charset=utf-8');
-include 'conexion.php';
+require_once __DIR__ . '/conexion.php';
 
 try {
-    $sql = "SELECT id, materia, tutor, semestre, horario, telefono, usuario_teams 
-            FROM tutorias_ofrecidas 
+    $sql = "SELECT id, materia, tutor, semestre, horario, telefono, usuario_teams
+            FROM tutorias_ofrecidas
             ORDER BY id DESC";
-    $stmt = $conexion->query($sql);
+    $stmt = conectar()->query($sql);
     $tutorias = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     echo json_encode($tutorias);
-} catch (PDOException $e) {
+} catch (Throwable $error) {
+    http_response_code(503);
     echo json_encode([
         "success" => false,
-        "error" => "Error al obtener tutorías: " . $e->getMessage()
+        "error" => "No se pudieron obtener las tutorías."
     ]);
 }
-?>

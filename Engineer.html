@@ -182,10 +182,11 @@
                 </div>
                 <div class="modal-body">
                     <form id="formOfrecer">
+                        <p class="text-custom-light small">El nombre, el teléfono y el usuario de Teams serán visibles en la lista pública de tutorías. Usa datos de contacto que puedas compartir.</p>
                         <div class="mb-3">
                             <label for="nombreTutor" class="form-label text-custom-light">Nombre del Tutor</label>
                             <input type="text" class="form-control bg-dark text-white border-secondary"
-                                id="nombreTutor" placeholder="Ej. Samantha B." required>
+                                id="nombreTutor" placeholder="Ej. Tutor de Programación" maxlength="100" required>
                         </div>
 
                         <div class="mb-3">
@@ -217,13 +218,13 @@
                         <div class="mb-3">
                             <label for="telefonoTutor" class="form-label text-custom-light">Teléfono de Contacto (WhatsApp / Llamadas)</label>
                             <input type="tel" class="form-control bg-dark text-white border-secondary"
-                                id="telefonoTutor" placeholder="Ej. 228 123 4567" required>
+                                id="telefonoTutor" placeholder="Ej. 000 000 0000" maxlength="50" required>
                         </div>
 
                         <div class="mb-3">
                             <label for="usuarioTeams" class="form-label text-custom-light">Nombre o Correo en Microsoft Teams</label>
                             <input type="text" class="form-control bg-dark text-white border-secondary"
-                                id="usuarioTeams" placeholder="Ej. Samantha B. / l21000000@itsx.edu.mx" required>
+                                id="usuarioTeams" placeholder="Ej. tutor@example.com" maxlength="255" required>
                         </div>
 
                         <button type="submit" class="btn btn-pink w-100">Publicar Tutoría</button>
@@ -297,11 +298,11 @@
                 const res = await fetch('obtener_tutorias.php');
                 const data = await res.json();
 
-                if (!Array.isArray(data)) {
+                if (!res.ok || !Array.isArray(data)) {
                     tbody.innerHTML = `
                         <tr>
                             <td colspan="6" class="text-center text-danger py-4">
-                                Error al leer la base de datos: ${data.error || 'Respuesta inválida'}
+                                No se pudieron cargar las tutorías. Inténtalo de nuevo.
                             </td>
                         </tr>
                     `;
@@ -327,25 +328,30 @@
 
                     const fila = document.createElement('tr');
                     fila.innerHTML = `
-                        <td>${item.materia}</td>
-                        <td>${item.tutor}</td>
-                        <td>${item.semestre}</td>
-                        <td><span class="badge bg-secondary">${horario}</span></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td><span class="badge bg-secondary"></span></td>
                         <td>
-                            <small class="d-block text-custom-light"><i class="fa-solid fa-phone text-pink me-1"></i>${tel}</small>
-                            <small class="d-block text-custom-light"><i class="fa-brands fa-microsoft text-pink me-1"></i>${teams}</small>
+                            <small class="d-block text-custom-light"><i class="fa-solid fa-phone text-pink me-1"></i></small>
+                            <small class="d-block text-custom-light"><i class="fa-brands fa-microsoft text-pink me-1"></i></small>
                         </td>
                         <td>
-                            <button type="button" class="btn btn-sm btn-pink btn-solicitar"
-                                data-materia="${item.materia}"
-                                data-tutor="${item.tutor}"
-                                data-horario="${horario}"
-                                data-telefono="${tel}"
-                                data-teams="${teams}">
+                            <button type="button" class="btn btn-sm btn-pink btn-solicitar">
                                 Solicitar Tutoría
                             </button>
                         </td>
                     `;
+                    fila.cells[0].textContent = item.materia;
+                    fila.cells[1].textContent = item.tutor;
+                    fila.cells[2].textContent = item.semestre;
+                    fila.querySelector('.badge').textContent = horario;
+                    const [telefono, usuarioTeams] = fila.querySelectorAll('small');
+                    telefono.append(tel);
+                    usuarioTeams.append(teams);
+                    Object.assign(fila.querySelector('.btn-solicitar').dataset, {
+                        materia: item.materia, tutor: item.tutor, horario, telefono: tel, teams
+                    });
                     tbody.appendChild(fila);
                 });
 
@@ -355,7 +361,7 @@
                 tbody.innerHTML = `
                     <tr>
                         <td colspan="6" class="text-center text-danger py-4">
-                            No se pudo conectar con obtener_tutorias.php. Revisa que XAMPP esté activo y abras desde http://localhost/Engineer/Engineer.html
+                            No se pudieron cargar las tutorías. Inténtalo de nuevo.
                         </td>
                     </tr>
                 `;
@@ -413,7 +419,7 @@
                 }
             } catch (error) {
                 console.error('Error en fetch:', error);
-                alert('No se pudo conectar con guardar_tutoria.php. Asegúrate de abrir la página desde http://localhost/Engineer/Engineer.html');
+                alert('No se pudo guardar la tutoría. Inténtalo de nuevo.');
             }
         });
     </script>

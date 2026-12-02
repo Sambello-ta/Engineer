@@ -1,16 +1,42 @@
 <?php
-$servidor = "localhost";
-$usuario = "root";
-$password = ""; // no hay contraseña
-$base_datos = "engineer_db";
 
-// Crear la conexión usando PDO para mayor seguridad
-try {
-    $conexion = new PDO("mysql:host=$servidor;dbname=$base_datos;charset=utf8mb4", $usuario, $password);
-    // Habilitar excepciones para detectar errores rápido
-    $conexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    // echo "¡Conexión exitosa!"; // Descomenta esta línea si quieres probar que conecta
-} catch (PDOException $e) {
-    echo "Error de conexión: " . $e->getMessage();
+function conectar(): PDO
+{
+    $opciones = [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION];
+    $url = getenv('DATABASE_URL');
+
+    if ($url !== false && $url !== '') {
+        $partes = parse_url($url);
+        if (!$partes || !in_array($partes['scheme'] ?? '', ['postgres', 'postgresql'], true)
+            || empty($partes['host']) || empty($partes['path']) || !isset($partes['user'])) {
+            throw new RuntimeException('DATABASE_URL debe ser una URL de PostgreSQL válida.');
+        }
+
+        parse_str($partes['query'] ?? '', $parametros);
+        $ssl = $parametros['sslmode'] ?? 'require';
+        if (!in_array($ssl, ['disable', 'require', 'verify-full'], true)) {
+            throw new RuntimeException('Modo TLS de PostgreSQL inválido.');
+        }
+
+        $host = $partes['host'];
+        $puerto = $partes['port'] ?? 5432;
+        $base = rawurldecode(ltrim($partes['path'], '/'));
+        if (!preg_match('/^[a-zA-Z0-9.\-]+$/D', $host) || !preg_match('/^[a-zA-Z0-9_\-]+$/D', $base)) {
+            throw new RuntimeException('Servidor o base de datos de PostgreSQL inválidos.');
+        }
+        $dsn = "pgsql:host=$host;port=$puerto;dbname=$base;sslmode=$ssl;connect_timeout=5";
+        if ($ssl === 'verify-full') {
+            $dsn .= ';sslrootcert=system';
+        }
+
+        return new PDO($dsn, rawurldecode($partes['user']), rawurldecode($partes['pass'] ?? ''), $opciones);
+    }
+
+    $host = getenv('DB_HOST') ?: 'localhost';
+    $puerto = getenv('DB_PORT') ?: '3306';
+    $base = getenv('DB_NAME') ?: 'engineer_db';
+    $usuario = getenv('DB_USER') ?: 'root';
+    $password = getenv('DB_PASSWORD');
+
+    return new PDO("mysql:host=$host;port=$puerto;dbname=$base;charset=utf8mb4", $usuario, $password === false ? '' : $password, $opciones);
 }
-?>
