@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineer - Mis Agendamientos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #121212; color: #ffffff; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .sidebar { background-color: #1f1f1f; min-height: 100vh; border-right: 1px solid #2d2d2d; }
+        .sidebar .nav-link { color: #e0e0e0; padding: 12px 20px; margin-bottom: 5px; border-radius: 8px; transition: all 0.3s; }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active { color: #121212; background-color: #72d8ed; font-weight: 600; }
+        .card-custom { background-color: #1e1e1e; border: 1px solid #2d2d2d; border-radius: 10px; }
+        .btn-pink { background-color: #72d8ed; color: #121212; border: none; font-weight: 600; }
+        .btn-pink:hover { background-color: #5bc2d6; color: #121212; }
+        .text-custom-light { color: #dcdcdc !important; }
+        .text-pink { color: #72d8ed; }
+        .modal-content { background-color: #1e1e1e; color: #ffffff; border: 1px solid #333; }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Menú Lateral Sincronizado -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse p-3">
+                <h4 class="text-white fw-bold mb-4"><i class="fa-solid fa-graduation-cap text-pink me-2"></i>Engineer</h4>
+                <ul class="nav flex-column">
+                    <li class="nav-item"><a class="nav-link" href="Engineer.html"><i class="fa-solid fa-house me-2"></i> Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="materias.html"><i class="fa-solid fa-book-open me-2"></i> Materias / Tutorías</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="agendamientos.html"><i class="fa-solid fa-calendar-days me-2"></i> Mis Agendamientos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="perfil.html"><i class="fa-solid fa-user me-2"></i> Mi Perfil</a></li>
+                </ul>
+                <div class="mt-auto pt-5 text-custom-light small"><p>ITSX - Sistemas Computacionales</p></div>
+            </nav>
+
+            <!-- Contenido Principal -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+                <h1 class="h2 text-white mb-4">Mis Agendamientos y Sesiones 📅</h1>
+
+                <div class="card card-custom p-4">
+                    <h4 class="mb-3 text-white">Próximas Tutorías Programadas</h4>
+                    <div class="table-responsive">
+                        <table class="table table-dark table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="text-white">Materia</th>
+                                    <th class="text-white">Tutor</th>
+                                    <th class="text-white">Horario</th>
+                                    <th class="text-white">Estado</th>
+                                    <th class="text-white">Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaAgendamientos">
+                                <tr>
+                                    <td class="text-custom-light">Programación Orientada a Objetos</td>
+                                    <td class="text-white fw-bold">Carlos M.</td>
+                                    <td class="text-custom-light">Lun y Mié 16:00 hrs</td>
+                                    <td><span class="badge bg-success">Confirmada</span></td>
+                                    <td>
+                                        <button type="button" class="btn btn-sm btn-outline-light btn-ver-enlace"
+                                            data-id="sesion-1"
+                                            data-materia="Programación Orientada a Objetos"
+                                            data-tutor="Carlos M."
+                                            data-horario="Lun y Mié 16:00 hrs"
+                                            data-teams="carlos.m@itsx.edu.mx"
+                                            data-telefono="228 123 4567"
+                                            data-enlace="https://teams.microsoft.com/l/meetup-join/ejemplo-poo-itsx">
+                                            <i class="fa-solid fa-link me-1"></i>Ver Enlace
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- MODAL DINÁMICO: Ver y Gestionar Enlace de Sesión -->
+    <div class="modal fade" id="modalEnlace" tabindex="-1" aria-labelledby="modalEnlaceLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title" id="modalEnlaceLabel">
+                        <i class="fa-brands fa-microsoft text-pink me-2"></i>Enlace de Sesión de Tutoría
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="list-unstyled mb-3">
+                        <li class="mb-1"><strong>Materia:</strong> <span id="enlaceMateria" class="text-pink"></span></li>
+                        <li class="mb-1"><strong>Tutor:</strong> <span id="enlaceTutor" class="text-white"></span></li>
+                        <li class="mb-1"><strong>Horario:</strong> <span id="enlaceHorario" class="text-custom-light"></span></li>
+                        <li class="mb-1"><strong>Usuario / Correo Teams:</strong> <span id="enlaceTeamsUser" class="text-white"></span></li>
+                        <li class="mb-1"><strong>Teléfono:</strong> <span id="enlaceTelefono" class="text-custom-light"></span></li>
+                    </ul>
+
+                    <div class="mb-3">
+                        <label for="inputUrlReunion" class="form-label text-custom-light small">
+                            Enlace de reunión (Microsoft Teams / Videollamada)
+                        </label>
+                        <div class="input-group">
+                            <input type="url" class="form-control bg-dark text-white border-secondary"
+                                id="inputUrlReunion" placeholder="https://teams.microsoft.com/...">
+                            <button type="button" class="btn btn-outline-light" id="btnCopiarEnlace" title="Copiar enlace">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+                        <small id="estadoCopiado" class="text-success d-none mt-1">¡Enlace copiado al portapapeles!</small>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <a href="#" target="_blank" rel="noopener noreferrer" id="btnAbrirReunion" class="btn btn-pink">
+                            <i class="fa-solid fa-arrow-up-right-from-square me-1"></i> Unirse a la Sesión
+                        </a>
+                        <button type="button" class="btn btn-outline-info btn-sm" id="btnGuardarEnlace">
+                            <i class="fa-solid fa-floppy-disk me-1"></i> Guardar Enlace Actualizado
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const modalEnlace = new bootstrap.Modal(document.getElementById('modalEnlace'));
+        let sesionActivaId = null;
+
+        function obtenerEnlaceGuardado(id, defecto) {
+            const guardados = JSON.parse(localStorage.getItem('enlaces_tutorias_engineer') || '{}');
+            return guardados[id] || defecto || '';
+        }
+
+        function guardarEnlaceLocal(id, url) {
+            const guardados = JSON.parse(localStorage.getItem('enlaces_tutorias_engineer') || '{}');
+            guardados[id] = url;
+            localStorage.setItem('enlaces_tutorias_engineer', JSON.stringify(guardados));
+        }
+
+        function actualizarBotonAbrir(url) {
+            const btnAbrir = document.getElementById('btnAbrirReunion');
+            const limpia = (url || '').trim();
+            if (limpia) {
+                btnAbrir.href = limpia;
+                btnAbrir.classList.remove('disabled');
+            } else {
+                btnAbrir.href = '#';
+                btnAbrir.classList.add('disabled');
+            }
+        }
+
+        document.querySelectorAll('.btn-ver-enlace').forEach(btn => {
+            btn.addEventListener('click', () => {
+                sesionActivaId = btn.getAttribute('data-id');
+                const materia = btn.getAttribute('data-materia');
+                const tutor = btn.getAttribute('data-tutor');
+                const horario = btn.getAttribute('data-horario');
+                const teams = btn.getAttribute('data-teams') || 'No especificado';
+                const telefono = btn.getAttribute('data-telefono') || 'No especificado';
+                const defecto = btn.getAttribute('data-enlace') || (teams.includes('@') ? `https://teams.microsoft.com/l/chat/0/0?users=${encodeURIComponent(teams)}` : '');
+
+                const urlActual = obtenerEnlaceGuardado(sesionActivaId, defecto);
+
+                document.getElementById('enlaceMateria').textContent = materia;
+                document.getElementById('enlaceTutor').textContent = tutor;
+                document.getElementById('enlaceHorario').textContent = horario;
+                document.getElementById('enlaceTeamsUser').textContent = teams;
+                document.getElementById('enlaceTelefono').textContent = telefono;
+                document.getElementById('inputUrlReunion').value = urlActual;
+                document.getElementById('estadoCopiado').classList.add('d-none');
+
+                actualizarBotonAbrir(urlActual);
+                modalEnlace.show();
+            });
+        });
+
+        document.getElementById('inputUrlReunion').addEventListener('input', (e) => {
+            actualizarBotonAbrir(e.target.value);
+        });
+
+        document.getElementById('btnGuardarEnlace').addEventListener('click', () => {
+            if (!sesionActivaId) return;
+            const nuevaUrl = document.getElementById('inputUrlReunion').value.trim();
+            guardarEnlaceLocal(sesionActivaId, nuevaUrl);
+            actualizarBotonAbrir(nuevaUrl);
+            alert('Enlace guardado correctamente para esta sesión.');
+        });
+
+        document.getElementById('btnCopiarEnlace').addEventListener('click', async () => {
+            const url = document.getElementById('inputUrlReunion').value.trim();
+            if (!url) return;
+            try {
+                await navigator.clipboard.writeText(url);
+                document.getElementById('estadoCopiado').classList.remove('d-none');
+            } catch {
+                alert('Enlace: ' + url);
+            }
+        });
+    </script>
+</body>
+</html>

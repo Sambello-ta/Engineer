@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineer - Mi Perfil</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #121212; color: #ffffff; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .sidebar { background-color: #1f1f1f; min-height: 100vh; border-right: 1px solid #2d2d2d; }
+        .sidebar .nav-link { color: #e0e0e0; padding: 12px 20px; margin-bottom: 5px; border-radius: 8px; transition: all 0.3s; }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active { color: #fff; background-color: #72d8ed; }
+        .card-custom { background-color: #1e1e1e; border: 1px solid #2d2d2d; border-radius: 10px; }
+        .btn-pink { background-color: #72d8ed; color: white; border: none; }
+        .btn-pink:hover { background-color: #5bc2d6; color: white; }
+        .text-custom-light { color: #dcdcdc !important; }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Menú Lateral Sincronizado -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse p-3">
+                <h4 class="text-white fw-bold mb-4"><i class="fa-solid fa-graduation-cap text-info"></i> Engineer</h4>
+                <ul class="nav flex-column">
+                    <li class="nav-item"><a class="nav-link" href="Engineer.html"><i class="fa-solid fa-house me-2"></i> Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="materias.html"><i class="fa-solid fa-book-open me-2"></i> Materias / Tutorías</a></li>
+                    <li class="nav-item"><a class="nav-link" href="agendamientos.html"><i class="fa-solid fa-calendar-days me-2"></i> Mis Agendamientos</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="perfil.html"><i class="fa-solid fa-user me-2"></i> Mi Perfil</a></li>
+                </ul>
+                <div class="mt-auto pt-5 text-custom-light small"><p>ITSX - Sistemas Computacionales</p></div>
+            </nav>
+
+            <!-- Contenido Principal -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+                <h1 class="h2 text-white mb-4">Mi Perfil de Usuario 👤</h1>
+                
+                <div class="card card-custom p-4 col-md-8">
+                    <h4 class="mb-3 text-white">Información Personal</h4>
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label text-custom-light">Nombre Completo</label>
+                            <input type="text" class="form-control bg-dark text-white border-secondary" value="Samantha B.">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-custom-light">Carrera</label>
+                            <input type="text" class="form-control bg-dark text-white border-secondary" value="Ingeniería en Sistemas Computacionales" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-custom-light">Correo Institucional</label>
+                            <input type="email" class="form-control bg-dark text-white border-secondary" value="samantha@itsx.edu.mx">
+                        </div>
+                        <button type="button" class="btn btn-pink" onclick="alert('Cambios guardados correctamente')">Guardar Cambios</button>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

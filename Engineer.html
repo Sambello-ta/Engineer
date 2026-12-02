@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineer - Tutorías Académicas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #121212;
+            --bg-card: #1e1e1e;
+            --text-light: #e0e0e0;
+            --accent-pink: #72d8ed;
+            --accent-cyan: #72d8ed;
+        }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .sidebar {
+            min-height: 100vh;
+            background-color: #181818;
+            border-right: 1px solid #2c2c2c;
+        }
+        .sidebar .nav-link {
+            color: #b0b0b0;
+            border-radius: 8px;
+            margin-bottom: 6px;
+        }
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            background-color: #262626;
+            color: #ffffff;
+        }
+        .card-custom {
+            background-color: var(--bg-card);
+            border: 1px solid #2e2e2e;
+            border-radius: 12px;
+        }
+        .text-custom-light {
+            color: #b5b5b5;
+        }
+        .text-pink {
+            color: var(--accent-pink);
+        }
+        .btn-pink {
+            background-color: var(--accent-pink);
+            color: #121212;
+            border: none;
+            font-weight: 600;
+        }
+        .btn-pink:hover {
+            background-color: #5bc2d6;
+            color: #121212;
+        }
+        .modal-content {
+            background-color: var(--bg-card);
+            color: var(--text-light);
+            border: 1px solid #333;
+        }
+        .table-dark {
+            --bs-table-bg: var(--bg-card);
+            --bs-table-border-color: #2e2e2e;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Menú lateral -->
+            <aside class="col-md-3 col-lg-2 sidebar p-3">
+                <h4 class="text-white fw-bold mb-4">
+                    <i class="fa-solid fa-code text-pink me-2"></i>Engineer
+                </h4>
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="Engineer.html">
+                            <i class="fa-solid fa-house me-2"></i>Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="materias.html">
+                            <i class="fa-solid fa-book me-2"></i>Materias / Tutorías
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="agendamientos.html">
+                            <i class="fa-solid fa-calendar-check me-2"></i>Mis Agendamientos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="perfil.html">
+                            <i class="fa-solid fa-user me-2"></i>Mi Perfil
+                        </a>
+                    </li>
+                </ul>
+            </aside>
+
+            <!-- Contenido principal -->
+            <main class="col-md-9 col-lg-10 p-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+                    <div>
+                        <h2 class="text-white mb-1">¡Hola, bienvenido a Engineer!</h2>
+                        <p class="text-custom-light mb-0">Encuentra apoyo académico o comparte tus conocimientos con otros estudiantes.</p>
+                    </div>
+                    <button type="button" class="btn btn-pink" data-bs-toggle="modal" data-bs-target="#modalOfrecer">
+                        <i class="fa-solid fa-plus me-1"></i> Ofrecer Tutoría
+                    </button>
+                </div>
+
+                <!-- Tarjetas de acceso rápido -->
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <div class="card card-custom p-4 h-100 d-flex flex-column justify-content-between">
+                            <div>
+                                <h5 class="text-white mb-2">
+                                    <i class="fa-solid fa-magnifying-glass text-pink me-2"></i>Buscar Tutor
+                                </h5>
+                                <p class="text-custom-light small mb-3">
+                                    Explora las materias disponibles y agenda una sesión con compañeros tutores.
+                                </p>
+                            </div>
+                            <a href="materias.html" class="btn btn-pink w-100">Explorar</a>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card card-custom p-4 h-100 d-flex flex-column justify-content-between">
+                            <div>
+                                <h5 class="text-white mb-2">
+                                    <i class="fa-solid fa-calendar-days text-pink me-2"></i>Próximas Sesiones
+                                </h5>
+                                <p class="text-custom-light small mb-3">
+                                    Consulta tus tutorías programadas, horarios y detalles de cada encuentro.
+                                </p>
+                            </div>
+                            <a href="agendamientos.html" class="btn btn-outline-light w-100">Ver Agenda</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabla de materias con alta demanda -->
+                <div class="card card-custom p-4">
+                    <h5 class="text-white mb-3">Materias con Alta Demanda</h5>
+                    <div class="table-responsive">
+                        <table class="table table-dark table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Materia</th>
+                                    <th>Tutor</th>
+                                    <th>Semestre</th>
+                                    <th>Horario</th>
+                                    <th>Contacto (Tel / Teams)</th>
+                                    <th>Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaTutorias">
+                                <tr>
+                                    <td colspan="6" class="text-center text-custom-light py-4">
+                                        Cargando tutorías desde la base de datos...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- MODAL: Ofrecer Tutoría -->
+    <div class="modal fade" id="modalOfrecer" tabindex="-1" aria-labelledby="modalOfrecerLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalOfrecerLabel">
+                        <i class="fa-solid fa-chalkboard-user text-pink me-2"></i>Registrar Nueva Tutoría
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formOfrecer">
+                        <div class="mb-3">
+                            <label for="nombreTutor" class="form-label text-custom-light">Nombre del Tutor</label>
+                            <input type="text" class="form-control bg-dark text-white border-secondary"
+                                id="nombreTutor" placeholder="Ej. Samantha B." required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="materiaOfrecida" class="form-label text-custom-light">Nombre de la Materia</label>
+                            <input type="text" class="form-control bg-dark text-white border-secondary"
+                                id="materiaOfrecida" placeholder="Ej. Estructura de Datos" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="semestreMateria" class="form-label text-custom-light">Semestre</label>
+                            <select class="form-select bg-dark text-white border-secondary" id="semestreMateria">
+                                <option value="1° Semestre">1° Semestre</option>
+                                <option value="2° Semestre">2° Semestre</option>
+                                <option value="3° Semestre">3° Semestre</option>
+                                <option value="4° Semestre">4° Semestre</option>
+                                <option value="5° Semestre">5° Semestre</option>
+                                <option value="6° Semestre">6° Semestre</option>
+                                <option value="7° Semestre">7° Semestre</option>
+                                <option value="8° Semestre">8° Semestre</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="horarioDisponibilidad" class="form-label text-custom-light">Horario Disponible</label>
+                            <input type="text" class="form-control bg-dark text-white border-secondary"
+                                id="horarioDisponibilidad" placeholder="Ej. Martes y Jueves 14:00 hrs" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="telefonoTutor" class="form-label text-custom-light">Teléfono de Contacto (WhatsApp / Llamadas)</label>
+                            <input type="tel" class="form-control bg-dark text-white border-secondary"
+                                id="telefonoTutor" placeholder="Ej. 228 123 4567" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="usuarioTeams" class="form-label text-custom-light">Nombre o Correo en Microsoft Teams</label>
+                            <input type="text" class="form-control bg-dark text-white border-secondary"
+                                id="usuarioTeams" placeholder="Ej. Samantha B. / l21000000@itsx.edu.mx" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-pink w-100">Publicar Tutoría</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Solicitar Tutoría -->
+    <div class="modal fade" id="modalSolicitar" tabindex="-1" aria-labelledby="modalSolicitarLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalSolicitarLabel">
+                        <i class="fa-solid fa-calendar-plus text-pink me-2"></i>Confirmar Solicitud
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-custom-light">Estás a punto de solicitar una sesión de tutoría con los siguientes datos:</p>
+                    <ul class="list-unstyled mb-3">
+                        <li class="mb-1"><strong>Materia:</strong> <span id="lblMateria" class="text-pink"></span></li>
+                        <li class="mb-1"><strong>Tutor asignado:</strong> <span id="lblTutor" class="text-white"></span></li>
+                        <li class="mb-1"><strong>Horario:</strong> <span id="lblHorario" class="text-white"></span></li>
+                        <li class="mb-1"><strong>Teléfono:</strong> <span id="lblTelefono" class="text-white"></span></li>
+                        <li class="mb-1"><strong>Microsoft Teams:</strong> <span id="lblTeams" class="text-white"></span></li>
+                    </ul>
+                    <div class="mb-3">
+                        <label for="notaAlumno" class="form-label text-custom-light">Comentario o duda específica (Opcional)</label>
+                        <textarea class="form-control bg-dark text-white border-secondary" id="notaAlumno" rows="3"
+                            placeholder="Escribe brevemente qué tema te cuesta más trabajo..."></textarea>
+                    </div>
+                    <button type="button" id="btnConfirmarSolicitud" class="btn btn-pink w-100">Confirmar y Agendar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const modalSolicitar = new bootstrap.Modal(document.getElementById('modalSolicitar'));
+
+        function vincularBotonesSolicitar() {
+            const botonesSolicitar = document.querySelectorAll('.btn-solicitar');
+            botonesSolicitar.forEach(boton => {
+                boton.addEventListener('click', () => {
+                    const materia = boton.getAttribute('data-materia');
+                    const tutor = boton.getAttribute('data-tutor');
+                    const horario = boton.getAttribute('data-horario') || 'Por coordinar';
+                    const telefono = boton.getAttribute('data-telefono') || 'No registrado';
+                    const teams = boton.getAttribute('data-teams') || 'No registrado';
+
+                    document.getElementById('lblMateria').textContent = materia;
+                    document.getElementById('lblTutor').textContent = tutor;
+                    document.getElementById('lblHorario').textContent = horario;
+                    document.getElementById('lblTelefono').textContent = telefono;
+                    document.getElementById('lblTeams').textContent = teams;
+                    document.getElementById('notaAlumno').value = '';
+
+                    modalSolicitar.show();
+                });
+            });
+        }
+
+        async function cargarTutoriasDesdeBD() {
+            const tbody = document.getElementById('tablaTutorias');
+            if (!tbody) return;
+
+            try {
+                const res = await fetch('obtener_tutorias.php');
+                const data = await res.json();
+
+                if (!Array.isArray(data)) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="6" class="text-center text-danger py-4">
+                                Error al leer la base de datos: ${data.error || 'Respuesta inválida'}
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+
+                if (data.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="6" class="text-center text-custom-light py-4">
+                                Aún no hay tutorías registradas en la base de datos.
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+
+                tbody.innerHTML = '';
+                data.forEach(item => {
+                    const horario = item.horario ? item.horario : 'Por coordinar';
+                    const tel = item.telefono ? item.telefono : 'No registrado';
+                    const teams = item.usuario_teams ? item.usuario_teams : 'No registrado';
+
+                    const fila = document.createElement('tr');
+                    fila.innerHTML = `
+                        <td>${item.materia}</td>
+                        <td>${item.tutor}</td>
+                        <td>${item.semestre}</td>
+                        <td><span class="badge bg-secondary">${horario}</span></td>
+                        <td>
+                            <small class="d-block text-custom-light"><i class="fa-solid fa-phone text-pink me-1"></i>${tel}</small>
+                            <small class="d-block text-custom-light"><i class="fa-brands fa-microsoft text-pink me-1"></i>${teams}</small>
+                        </td>
+                        <td>
+                            <button type="button" class="btn btn-sm btn-pink btn-solicitar"
+                                data-materia="${item.materia}"
+                                data-tutor="${item.tutor}"
+                                data-horario="${horario}"
+                                data-telefono="${tel}"
+                                data-teams="${teams}">
+                                Solicitar Tutoría
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(fila);
+                });
+
+                vincularBotonesSolicitar();
+            } catch (err) {
+                console.error('Error al cargar tutorías desde la BD:', err);
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="text-center text-danger py-4">
+                            No se pudo conectar con obtener_tutorias.php. Revisa que XAMPP esté activo y abras desde http://localhost/Engineer/Engineer.html
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            cargarTutoriasDesdeBD();
+        });
+
+        document.getElementById('btnConfirmarSolicitud').addEventListener('click', () => {
+            alert('¡Tutoría solicitada con éxito! Ya tienes el horario y los datos de contacto del tutor para coordinar la sesión.');
+            modalSolicitar.hide();
+        });
+
+        document.getElementById('formOfrecer').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const tutor = document.getElementById('nombreTutor').value.trim();
+            const materia = document.getElementById('materiaOfrecida').value.trim();
+            const semestre = document.getElementById('semestreMateria').value;
+            const horario = document.getElementById('horarioDisponibilidad').value.trim();
+            const telefono = document.getElementById('telefonoTutor').value.trim();
+            const usuarioTeams = document.getElementById('usuarioTeams').value.trim();
+
+            if (!tutor || !materia || !horario || !telefono || !usuarioTeams) return;
+
+            const datos = new URLSearchParams();
+            datos.append('tutor', tutor);
+            datos.append('materia', materia);
+            datos.append('semestre', semestre);
+            datos.append('horario', horario);
+            datos.append('telefono', telefono);
+            datos.append('usuario_teams', usuarioTeams);
+
+            try {
+                const res = await fetch('guardar_tutoria.php', {
+                    method: 'POST',
+                    body: datos
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    await cargarTutoriasDesdeBD();
+                    alert(`${data.mensaje} ¡Excelente, ${tutor}!`);
+
+                    const modalOfrecerEl = document.getElementById('modalOfrecer');
+                    const modalOfrecer = bootstrap.Modal.getInstance(modalOfrecerEl);
+                    if (modalOfrecer) {
+                        modalOfrecer.hide();
+                    }
+                    document.getElementById('formOfrecer').reset();
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            } catch (error) {
+                console.error('Error en fetch:', error);
+                alert('No se pudo conectar con guardar_tutoria.php. Asegúrate de abrir la página desde http://localhost/Engineer/Engineer.html');
+            }
+        });
+    </script>
+</body>
+</html>
+
